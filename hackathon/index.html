@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InternTrackAI – Find. Apply. Track.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-theme">
+
+<!-- ===================== AUTH CONTAINER ===================== -->
+<div id="auth-container" class="page active">
+  <div class="auth-split">
+    <div class="auth-left">
+      <div class="auth-brand">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="18" fill="var(--accent)"/><path d="M10 25L14 11L18 20L22 14L26 25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>InternTrackAI</span>
+      </div>
+      <h1 class="auth-headline">Your internship journey,<br><em>intelligently tracked.</em></h1>
+      <p class="auth-desc">Discover verified opportunities, manage applications, and get AI-powered recommendations tailored to your profile.</p>
+      <div class="auth-stats">
+        <div class="auth-stat"><strong>500+</strong><span>Verified Internships</span></div>
+        <div class="auth-stat"><strong>2,000+</strong><span>Students Placed</span></div>
+        <div class="auth-stat"><strong>98%</strong><span>Response Rate</span></div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="showAuthTab('login')">Sign In</button>
+          <button class="auth-tab" onclick="showAuthTab('register')">Register</button>
+        </div>
+        <!-- Login -->
+        <div id="login-form" class="auth-form active">
+          <div class="role-select">
+            <button class="role-btn active" id="role-user" onclick="selectRole('user', this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Student
+            </button>
+            <button class="role-btn" id="role-admin" onclick="selectRole('admin', this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              Admin
+            </button>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="login-email" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="login-password" placeholder="••••••••">
+          </div>
+          <button class="btn-primary full-width" onclick="handleLogin()">Sign In</button>
+          <p class="auth-hint">Admin demo: admin@interntrackai.com / admin123</p>
+        </div>
+        <!-- Register -->
+        <div id="register-form" class="auth-form">
+          <div class="form-row">
+            <div class="form-group"><label>Full Name *</label><input type="text" id="reg-name" placeholder="Jane Doe"></div>
+            <div class="form-group"><label>Mobile *</label><input type="tel" id="reg-mobile" placeholder="+91 9876543210"></div>
+          </div>
+          <div class="form-group"><label>Email Address *</label><input type="email" id="reg-email" placeholder="you@example.com"></div>
+          <div class="form-group"><label>Password *</label><input type="password" id="reg-password" placeholder="Create a strong password"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Institute</label><input type="text" id="reg-institute" placeholder="Your college/university"></div>
+            <div class="form-group"><label>Department</label><input type="text" id="reg-dept" placeholder="CSE, ECE..."></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Year</label>
+              <select id="reg-year">
+                <option value="">Select Year</option>
+                <option>1st Year</option><option>2nd Year</option>
+                <option>3rd Year</option><option>4th Year</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Profession</label><input type="text" id="reg-profession" placeholder="Student / Developer..."></div>
+          </div>
+          <button class="btn-primary full-width" onclick="handleRegister()">Create Account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== USER PORTAL ===================== -->
+<div id="user-portal" class="page">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="18" fill="var(--accent)"/><path d="M10 25L14 11L18 20L22 14L26 25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>InternTrackAI</span>
+    </div>
+    <div class="nav-links" id="user-nav-links">
+      <a href="#" class="nav-link active" data-page="home" onclick="showUserPage('home',this)">Home</a>
+      <a href="#" class="nav-link" data-page="profile" onclick="showUserPage('profile',this)">Profile</a>
+      <a href="#" class="nav-link" data-page="find-intern" onclick="showUserPage('find-intern',this)">Find Internships</a>
+      <a href="#" class="nav-link" data-page="contact" onclick="showUserPage('contact',this)">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="theme-toggle-wrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <div class="toggle-switch" id="theme-toggle" onclick="toggleTheme()"><div class="toggle-knob"></div></div>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </div>
+      <button class="btn-ghost small" onclick="logout()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </button>
+    </div>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <div id="user-home" class="user-page active">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--accent)" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          AI-Powered Internship Platform
+        </div>
+        <h1 class="hero-title">Track Every Step of<br><span class="accent-text">Your Career Journey</span></h1>
+        <p class="hero-sub">InternTrackAI helps students discover verified internships, manage applications, and receive intelligent recommendations — all in one place.</p>
+        <div class="hero-ctas">
+          <button class="btn-primary large" onclick="showUserPage('find-intern', document.querySelector('[data-page=find-intern]'))">Browse Internships</button>
+          <button class="btn-outline large" onclick="showUserPage('profile', document.querySelector('[data-page=profile]'))">Complete Profile</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="floating-card card-a">
+          <div class="fc-icon green-bg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <div><p class="fc-title">Application Submitted</p><p class="fc-sub">Google SWE Intern</p></div>
+        </div>
+        <div class="floating-card card-b">
+          <div class="fc-icon amber-bg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+          <div><p class="fc-title">4 AI Matches Found</p><p class="fc-sub">Based on your profile</p></div>
+        </div>
+        <div class="floating-card card-c">
+          <div class="fc-icon blue-bg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <div><p class="fc-title">Interview Scheduled</p><p class="fc-sub">Microsoft · Next Tuesday</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features-section">
+      <div class="section-header centered">
+        <h2>Everything You Need to Land Your Dream Internship</h2>
+        <p>From discovery to offer letter, InternTrackAI is your complete career companion.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+          <h3>Smart Discovery</h3>
+          <p>AI-powered recommendations surface internships that match your skills, institute, and career goals.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <h3>Application Tracking</h3>
+          <p>Monitor every application's status in real-time. Never miss an update or deadline again.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Verified Opportunities</h3>
+          <p>All listings are verified by our admin team. Apply with confidence to legitimate opportunities.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+          <h3>One-Click Apply</h3>
+          <p>Your profile data and resume auto-fill applications. Apply to multiple internships in seconds.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ai-section">
+      <div class="ai-content">
+        <div class="badge-outline">AI-Powered Recommendations</div>
+        <h2>Intelligent Matches,<br>Tailored for You</h2>
+        <p>Our AI engine analyzes your profile keywords, skills, experience, and academic background to surface the most relevant internship opportunities. The more complete your profile, the smarter the recommendations.</p>
+        <button class="btn-primary" onclick="showUserPage('profile', document.querySelector('[data-page=profile]'))">Complete Your Profile →</button>
+      </div>
+      <div class="ai-visual-card">
+        <div class="ai-card-header">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>AI Match Score</span>
+        </div>
+        <div id="ai-matches-home"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PROFILE PAGE -->
+  <div id="user-profile" class="user-page">
+    <div class="page-container">
+      <div class="profile-banner"></div>
+      <div class="profile-top-row">
+        <div class="profile-avatar" id="profile-avatar-initials">?</div>
+        <div class="profile-top-info">
+          <h2 id="profile-display-name">Your Name</h2>
+          <p class="profile-headline" id="profile-display-headline">Profession · Institute · Year</p>
+          <div class="profile-tags" id="profile-tags"></div>
+        </div>
+        <button class="btn-outline ml-auto" onclick="openEditProfile()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Edit Profile
+        </button>
+      </div>
+
+      <div class="profile-body">
+        <div class="profile-col-left">
+          <div class="pcard">
+            <h3>About</h3>
+            <p id="profile-about-text" class="muted-p">Add a brief description about yourself.</p>
+          </div>
+          <div class="pcard">
+            <h3>Contact Information</h3>
+            <div class="cinfo-list">
+              <div class="cinfo-row"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span id="cinfo-email">—</span></div>
+              <div class="cinfo-row"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span id="cinfo-mobile">—</span></div>
+              <div class="cinfo-row"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span id="cinfo-institute">—</span></div>
+            </div>
+          </div>
+          <div class="pcard">
+            <h3>Resume</h3>
+            <div id="resume-upload-area" class="resume-drop-area">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <p>Upload your resume (PDF)</p>
+              <input type="file" id="resume-file" accept=".pdf" onchange="handleResumeUpload(event)" style="display:none">
+              <button class="btn-outline small" onclick="document.getElementById('resume-file').click()">Choose PDF</button>
+            </div>
+            <div id="resume-uploaded-row" style="display:none" class="resume-row">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span id="resume-fn">resume.pdf</span>
+              <button class="icon-btn" onclick="removeResume()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="profile-col-right">
+          <div class="pcard">
+            <div class="pcard-head"><h3>Education</h3><button class="icon-btn" onclick="openModal('add-education-modal')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button></div>
+            <div id="education-list"><p class="muted-p">Add your educational background.</p></div>
+          </div>
+          <div class="pcard">
+            <div class="pcard-head"><h3>Experience</h3><button class="icon-btn" onclick="openModal('add-experience-modal')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button></div>
+            <div id="experience-list"><p class="muted-p">Add your work experience.</p></div>
+          </div>
+          <div class="pcard">
+            <div class="pcard-head"><h3>Projects</h3><button class="icon-btn" onclick="openModal('add-project-modal')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button></div>
+            <div id="projects-list"><p class="muted-p">Showcase your projects.</p></div>
+          </div>
+          <div class="pcard">
+            <div class="pcard-head"><h3>Skills</h3><button class="icon-btn" onclick="openModal('add-skill-modal')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button></div>
+            <div id="skills-list" class="skills-wrap"><p class="muted-p">Add your skills.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIND INTERNSHIPS PAGE -->
+  <div id="user-find-intern" class="user-page">
+    <div class="page-container">
+      <div class="page-top-bar">
+        <div>
+          <h2>Find Internships</h2>
+          <p class="sub-desc">Discover verified opportunities matched to your profile.</p>
+        </div>
+        <div class="search-input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="intern-search" placeholder="Search role, company, skills..." oninput="filterInternships()">
+        </div>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+        <button class="filter-btn" onclick="setFilter('remote',this)">Remote</button>
+        <button class="filter-btn" onclick="setFilter('onsite',this)">On-Site</button>
+        <button class="filter-btn" onclick="setFilter('full-time',this)">Full-Time</button>
+        <button class="filter-btn" onclick="setFilter('part-time',this)">Part-Time</button>
+      </div>
+      <div class="ai-reco-strip" id="ai-reco-strip">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="ai-reco-text">Complete your profile to unlock AI-powered recommendations!</span>
+      </div>
+      <div class="internships-grid" id="internships-grid"></div>
+    </div>
+  </div>
+
+  <!-- CONTACT PAGE -->
+  <div id="user-contact" class="user-page">
+    <div class="page-container narrow-container">
+      <div class="section-header centered">
+        <h2>Contact Us</h2>
+        <p>We're here to help. Reach out via any of the channels below.</p>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-methods-col">
+          <div class="contact-card">
+            <div class="cc-icon email-c"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div><h4>Email Us</h4><p>admin@interntrackai.com</p><a href="mailto:admin@interntrackai.com" class="text-link">Send Email →</a></div>
+          </div>
+          <div class="contact-card">
+            <div class="cc-icon wa-c"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+            <div><h4>WhatsApp</h4><p>+91 98765 43210</p><a href="https://wa.me/919876543210" target="_blank" class="text-link">Open Chat →</a></div>
+          </div>
+          <div class="contact-card">
+            <div class="cc-icon loc-c"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><h4>Location</h4><p>Chennai, Tamil Nadu</p><span class="muted-sm">Mon–Fri, 9AM–6PM IST</span></div>
+          </div>
+        </div>
+        <div class="query-form-col">
+          <div class="pcard">
+            <h3>Submit a Query</h3>
+            <div class="form-group"><label>Your Name</label><input type="text" id="query-name" placeholder="Full name"></div>
+            <div class="form-group"><label>Email</label><input type="email" id="query-email" placeholder="your@email.com"></div>
+            <div class="form-group"><label>Subject</label><input type="text" id="query-subject" placeholder="Brief subject"></div>
+            <div class="form-group"><label>Message</label><textarea id="query-message" rows="4" placeholder="Describe your issue..."></textarea></div>
+            <button class="btn-primary full-width" onclick="submitQuery()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Submit Query
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== INTERN DETAIL PAGE ===================== -->
+<div id="intern-detail-page" class="page">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="18" fill="var(--accent)"/><path d="M10 25L14 11L18 20L22 14L26 25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>InternTrackAI</span>
+    </div>
+    <button class="btn-outline small" onclick="backToFindIntern()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to Listings
+    </button>
+  </nav>
+  <div class="page-container" id="intern-detail-content"></div>
+</div>
+
+<!-- ===================== ADMIN PORTAL ===================== -->
+<div id="admin-portal" class="page">
+  <nav class="navbar admin-theme-nav">
+    <div class="nav-brand">
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="18" fill="var(--admin-accent)"/><path d="M18 4l4 8 8 1.5-5.5 5.5 1.5 8L18 23.5l-8 4.3 1.5-8L6 14.5 14 13l4-9z" stroke="white" stroke-width="1.5" fill="none"/></svg>
+      <span>InternTrackAI <em>Admin</em></span>
+    </div>
+    <div class="nav-links" id="admin-nav-links">
+      <a href="#" class="nav-link active" data-apage="dashboard" onclick="showAdminPage('dashboard',this)">Dashboard</a>
+      <a href="#" class="nav-link" data-apage="post-intern" onclick="showAdminPage('post-intern',this)">Post Internship</a>
+      <a href="#" class="nav-link" data-apage="applications" onclick="showAdminPage('applications',this)">Applications</a>
+      <a href="#" class="nav-link" data-apage="queries" onclick="showAdminPage('queries',this)">Queries</a>
+    </div>
+    <div class="nav-actions">
+      <span class="admin-badge-pill">Admin</span>
+      <button class="btn-ghost small" onclick="logout()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </button>
+    </div>
+  </nav>
+
+  <!-- ADMIN DASHBOARD -->
+  <div id="admin-dashboard" class="admin-page active">
+    <div class="page-container">
+      <div class="admin-welcome-row">
+        <div><h2>Welcome back, Admin</h2><p class="sub-desc">Here's what's happening on InternTrackAI today.</p></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-ic blue-stat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><div class="stat-text"><strong id="stat-internships">0</strong><span>Active Internships</span></div></div>
+        <div class="stat-card"><div class="stat-ic green-stat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="stat-text"><strong id="stat-users">0</strong><span>Registered Users</span></div></div>
+        <div class="stat-card"><div class="stat-ic orange-stat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="stat-text"><strong id="stat-applications">0</strong><span>Total Applications</span></div></div>
+        <div class="stat-card"><div class="stat-ic purple-stat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="stat-text"><strong id="stat-queries">0</strong><span>Open Queries</span></div></div>
+      </div>
+      <div class="admin-recent-row">
+        <div class="recent-panel"><h3>Recent Applications</h3><div id="recent-app-list" class="recent-items"><p class="muted-p">No applications yet.</p></div></div>
+        <div class="recent-panel"><h3>Recent Queries</h3><div id="recent-qry-list" class="recent-items"><p class="muted-p">No queries yet.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST INTERNSHIP -->
+  <div id="admin-post-intern" class="admin-page">
+    <div class="page-container narrow-container">
+      <div class="section-header centered"><h2>Post a New Internship</h2><p>Fill in the details below to publish a verified listing.</p></div>
+      <div class="pcard form-card">
+        <div class="form-row">
+          <div class="form-group"><label>Company Name *</label><input type="text" id="post-company" placeholder="e.g., Google India"></div>
+          <div class="form-group"><label>Role / Position *</label><input type="text" id="post-role" placeholder="e.g., Software Engineer Intern"></div>
+        </div>
+        <div class="form-group"><label>Job Description *</label><textarea id="post-description" rows="5" placeholder="Describe responsibilities, requirements, and what the intern will learn..."></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label>Stipend (per month)</label><input type="text" id="post-stipend" placeholder="e.g., ₹15,000"></div>
+          <div class="form-group"><label>Duration</label><input type="text" id="post-duration" placeholder="e.g., 2 months"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Work Type *</label><select id="post-worktype"><option value="full-time">Full Time</option><option value="part-time">Part Time</option></select></div>
+          <div class="form-group"><label>Location Type *</label><select id="post-locationtype"><option value="remote">Remote</option><option value="onsite">On-Site</option><option value="hybrid">Hybrid</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Location (if On-Site/Hybrid)</label><input type="text" id="post-location" placeholder="e.g., Bengaluru, Karnataka"></div>
+          <div class="form-group"><label>Application Deadline</label><input type="date" id="post-deadline"></div>
+        </div>
+        <div class="form-group"><label>Required Skills (comma-separated)</label><input type="text" id="post-skills" placeholder="e.g., Python, React, SQL"></div>
+        <div class="form-group"><label>Company Logo URL (optional)</label><input type="text" id="post-logo" placeholder="https://..."></div>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="post-women-only">
+            <span class="checkbox-custom"></span>
+            Women-Only Internship (visible only in Pink Theme)
+          </label>
+        </div>
+        <button class="btn-primary full-width large" onclick="postInternship()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Publish Internship
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATIONS -->
+  <div id="admin-applications" class="admin-page">
+    <div class="page-container">
+      <div class="section-header"><h2>Applications</h2><p class="sub-desc">Review and respond to student applications.</p></div>
+      <div id="admin-app-list"></div>
+    </div>
+  </div>
+
+  <!-- QUERIES -->
+  <div id="admin-queries" class="admin-page">
+    <div class="page-container">
+      <div class="section-header"><h2>User Queries</h2><p class="sub-desc">Respond to support queries from students.</p></div>
+      <div id="admin-qry-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODALS ===================== -->
+<div id="modal-overlay" class="modal-overlay" onclick="closeAllModals()"></div>
+
+<!-- Edit Profile -->
+<div id="edit-profile-modal" class="modal">
+  <div class="modal-header"><h3>Edit Profile</h3><button class="icon-btn" onclick="closeAllModals()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="modal-body">
+    <div class="form-row"><div class="form-group"><label>Full Name</label><input type="text" id="edit-name"></div><div class="form-group"><label>Mobile</label><input type="text" id="edit-mobile"></div></div>
+    <div class="form-group"><label>About / Bio</label><textarea id="edit-about" rows="3" placeholder="Write a short bio..."></textarea></div>
+    <div class="form-row"><div class="form-group"><label>Profession</label><input type="text" id="edit-profession"></div><div class="form-group"><label>Department</label><input type="text" id="edit-dept"></div></div>
+    <div class="form-row"><div class="form-group"><label>Institute</label><input type="text" id="edit-institute"></div><div class="form-group"><label>Year</label><input type="text" id="edit-year"></div></div>
+  </div>
+  <div class="modal-footer"><button class="btn-outline" onclick="closeAllModals()">Cancel</button><button class="btn-primary" onclick="saveProfile()">Save Changes</button></div>
+</div>
+
+<!-- Add Education -->
+<div id="add-education-modal" class="modal">
+  <div class="modal-header"><h3>Add Education</h3><button class="icon-btn" onclick="closeAllModals()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="modal-body">
+    <div class="form-group"><label>Institution Name</label><input type="text" id="edu-institution" placeholder="e.g., IIT Madras"></div>
+    <div class="form-group"><label>Degree / Program</label><input type="text" id="edu-degree" placeholder="e.g., B.Tech Computer Science"></div>
+    <div class="form-row"><div class="form-group"><label>Start Year</label><input type="text" id="edu-start" placeholder="2021"></div><div class="form-group"><label>End Year</label><input type="text" id="edu-end" placeholder="2025 or Present"></div></div>
+    <div class="form-group"><label>Grade / CGPA</label><input type="text" id="edu-grade" placeholder="e.g., 8.5 CGPA"></div>
+  </div>
+  <div class="modal-footer"><button class="btn-outline" onclick="closeAllModals()">Cancel</button><button class="btn-primary" onclick="saveEducation()">Add</button></div>
+</div>
+
+<!-- Add Experience -->
+<div id="add-experience-modal" class="modal">
+  <div class="modal-header"><h3>Add Experience</h3><button class="icon-btn" onclick="closeAllModals()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="modal-body">
+    <div class="form-group"><label>Company / Organization</label><input type="text" id="exp-company" placeholder="Company name"></div>
+    <div class="form-group"><label>Role / Position</label><input type="text" id="exp-role" placeholder="e.g., Frontend Developer Intern"></div>
+    <div class="form-row"><div class="form-group"><label>Start Date</label><input type="text" id="exp-start" placeholder="Jun 2023"></div><div class="form-group"><label>End Date</label><input type="text" id="exp-end" placeholder="Aug 2023 or Present"></div></div>
+    <div class="form-group"><label>Description</label><textarea id="exp-description" rows="3" placeholder="Describe your responsibilities..."></textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn-outline" onclick="closeAllModals()">Cancel</button><button class="btn-primary" onclick="saveExperience()">Add</button></div>
+</div>
+
+<!-- Add Project -->
+<div id="add-project-modal" class="modal">
+  <div class="modal-header"><h3>Add Project</h3><button class="icon-btn" onclick="closeAllModals()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="modal-body">
+    <div class="form-group"><label>Project Name</label><input type="text" id="proj-name" placeholder="My Awesome Project"></div>
+    <div class="form-group"><label>Technologies Used</label><input type="text" id="proj-tech" placeholder="React, Node.js, MongoDB..."></div>
+    <div class="form-group"><label>Description</label><textarea id="proj-description" rows="3" placeholder="What does this project do?"></textarea></div>
+    <div class="form-group"><label>Project URL (optional)</label><input type="text" id="proj-url" placeholder="https://github.com/..."></div>
+  </div>
+  <div class="modal-footer"><button class="btn-outline" onclick="closeAllModals()">Cancel</button><button class="btn-primary" onclick="saveProject()">Add</button></div>
+</div>
+
+<!-- Add Skill -->
+<div id="add-skill-modal" class="modal">
+  <div class="modal-header"><h3>Add Skill</h3><button class="icon-btn" onclick="closeAllModals()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="modal-body"><div class="form-group"><label>Skill Name</label><input type="text" id="skill-name" placeholder="e.g., Python, UI Design, Leadership..."></div></div>
+  <div class="modal-footer"><button class="btn-outline" onclick="closeAllModals()">Cancel</button><button class="btn-primary" onclick="saveSkill()">Add</button></div>
+</div>
+
+<!-- Send Update (Admin) -->
+<div id="send-update-modal" class="modal">
+  <div class="modal-header"><h3>Send Update to Applicant</h3><button class="icon-btn" onclick="closeAllModals()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="modal-body">
+    <div class="form-group"><label>Application Status</label>
+      <select id="update-status">
+        <option value="Under Review">Under Review</option>
+        <option value="Shortlisted">Shortlisted</option>
+        <option value="Interview Scheduled">Interview Scheduled</option>
+        <option value="Selected">Selected</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Message to Applicant</label><textarea id="update-message" rows="3" placeholder="Additional details..."></textarea></div>
+    <input type="hidden" id="update-app-id">
+  </div>
+  <div class="modal-footer"><button class="btn-outline" onclick="closeAllModals()">Cancel</button><button class="btn-primary" onclick="sendUpdate()">Send Update</button></div>
+</div>
+
+<!-- Respond Query (Admin) -->
+<div id="respond-query-modal" class="modal">
+  <div class="modal-header"><h3>Respond to Query</h3><button class="icon-btn" onclick="closeAllModals()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="modal-body">
+    <div id="query-detail-view" class="query-thread"></div>
+    <div class="form-group"><label>Your Response</label><textarea id="query-response" rows="4" placeholder="Type your response..."></textarea></div>
+    <input type="hidden" id="respond-query-id">
+  </div>
+  <div class="modal-footer"><button class="btn-outline" onclick="closeAllModals()">Cancel</button><button class="btn-primary" onclick="sendQueryResponse()">Send Response</button></div>
+</div>
+
+<!-- Success Popup -->
+<div id="success-popup" class="success-popup" style="display:none">
+  <div class="success-popup-inner">
+    <div class="success-circle">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    </div>
+    <h3 id="success-title">Application Submitted!</h3>
+    <p id="success-message">Your application has been submitted successfully. The company will review your profile and get back to you.</p>
+    <div class="success-btns">
+      <button class="btn-outline" onclick="closeSuccessPopup()">Close</button>
+      <button class="btn-primary" onclick="goHomeAfterSuccess()">Go to Home</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
